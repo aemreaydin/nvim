@@ -14,6 +14,59 @@ wk.add {
 }
 wk.add {
     {
+        "[e",
+        function()
+            vim.diagnostic.jump { count = -1, severity = vim.diagnostic.severity.ERROR }
+        end,
+        desc = "Go to Previous Error",
+    },
+    {
+        "]e",
+        function()
+            vim.diagnostic.jump { count = 1, severity = vim.diagnostic.severity.ERROR }
+        end,
+        desc = "Go to Next Error",
+    },
+    {
+        "[w",
+        function()
+            vim.diagnostic.jump { count = -1, severity = vim.diagnostic.severity.WARN }
+        end,
+        desc = "Go to Previous Warning",
+    },
+    {
+        "]w",
+        function()
+            vim.diagnostic.jump { count = 1, severity = vim.diagnostic.severity.WARN }
+        end,
+        desc = "Go to Next Warning",
+    },
+    {
+        "[d",
+        function()
+            vim.diagnostic.jump { count = -1 }
+        end,
+        desc = "Go to Previous Diagnostic",
+    },
+    {
+        "]d",
+        function()
+            vim.diagnostic.jump { count = 1 }
+        end,
+        desc = "Go to Next Diagnostic",
+    },
+}
+wk.add {
+    { "gd", "<cmd>FzfLua lsp_definitions<CR>", desc = "Goto Definition" },
+    { "gr", "<cmd>FzfLua lsp_references<CR>", desc = "References" },
+    { "gI", "<cmd>FzfLua lsp_implementations<CR>", desc = "Goto Implementation" },
+    { "gy", "<cmd>FzfLua lsp_typedefs<CR>", desc = "Goto T[y]pe Definition" },
+    { "gD", "<cmd>FzfLua lsp_declarations<CR>", desc = "Goto Declaration" },
+    { "ga", "<cmd>FzfLua lsp_code_actions<CR>", desc = "Code Action" },
+    { "<leader>cr", vim.lsp.buf.rename, desc = "Rename" },
+}
+wk.add {
+    {
         "j",
         function()
             return tonumber(vim.api.nvim_get_vvar "count") > 0 and "j" or "gj"

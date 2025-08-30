@@ -9,3 +9,21 @@ autocmd("TextYankPost", {
     end,
     group = highlight_group,
 })
+
+-- Close certain buffer types with 'q'
+autocmd("FileType", {
+    pattern = {
+        "help",
+        "startuptime",
+        "qf",
+        "lspinfo",
+        "man",
+        "checkhealth",
+        "tsplayground",
+        "PlenaryTestPopup",
+    },
+    callback = function(event)
+        vim.bo[event.buf].buflisted = false
+        vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = event.buf, silent = true })
+    end,
+})
