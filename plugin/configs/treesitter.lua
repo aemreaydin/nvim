@@ -1,6 +1,4 @@
 local treesitter = require "nvim-treesitter"
-local ensure_installed = { "c", "lua", "vim", "vimdoc", "cpp", "cmake", "slang", "glsl" }
-treesitter.install(ensure_installed)
 
 vim.api.nvim_create_autocmd("PackChanged", {
     group = vim.api.nvim_create_augroup("dotfiles.pack", { clear = true }),
@@ -17,12 +15,13 @@ vim.api.nvim_create_autocmd("PackChanged", {
 vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("dotfiles.treesitter", { clear = true }),
     callback = function(args)
-        if not treesitter then
-            return
-        end
 
         local ignored_fts = {
             "prompt",
+            "dashboard",
+            "blink-cmp-menu",
+            "fzf",
+            "noice",
         }
 
         if vim.tbl_contains(ignored_fts, args.match) then
@@ -31,13 +30,28 @@ vim.api.nvim_create_autocmd("FileType", {
 
         local ft = vim.bo[args.buf].ft
         local lang = vim.treesitter.language.get_lang(ft)
-        treesitter.install({ lang }):await(function(err)
-            if err then
-                vim.notify("Could not install Tree-sitter parser for " .. ft .. ". Err:\n" .. err)
+
+        if vim.treesitter.highlighter.active[args.buf] then
+            return
+        end
+
+        if pcall(vim.treesitter.start, args.buf) then
+            return
+        end
+
+        vim.schedule(function()
+            if not lang then
                 return
             end
 
-            pcall(vim.treesitter.start, args.buf)
+            treesitter.install({ lang }, function(err)
+                if err then
+                    vim.notify("Could not install Tree-sitter parser for " .. ft .. ". Err:\n" .. err, vim.log.levels.WARN)
+                    return
+                end
+
+                pcall(vim.treesitter.start, args.buf)
+            end)
         end)
     end,
 })

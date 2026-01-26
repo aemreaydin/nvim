@@ -2,7 +2,7 @@ require("blink.cmp").setup {
     signature = {
         enabled = true,
     },
-    fuzzy = { implementation = "prefer_rust_with_warning" },
+    fuzzy = { implementation = "prefer_rust" },
     cmdline = {
         completion = {
             menu = {

@@ -28,11 +28,27 @@ opt.wrap = true
 opt.cursorline = true
 opt.scrolloff = 8
 opt.inccommand = "nosplit"
-opt.undodir = os.getenv "HOME" .. "/.vim/undodir"
+opt.undodir = vim.fn.stdpath("data") .. "/undodir"
 opt.undofile = true
 opt.completeopt = { "menuone", "popup", "noinsert" }
 opt.winborder = "rounded"
 opt.hlsearch = false
 
 vim.cmd.filetype "plugin indent on"
-vim.cmd.colorscheme "catppuccin-latte"
+
+require("catppuccin").setup {
+    transparent_background = true,
+    integrations = {
+        which_key = true,
+        noice = true,
+        mason = true,
+        treesitter = true,
+        harpoon = true,
+        flash = true,
+        native_lsp = {
+            enabled = true,
+        },
+    },
+}
+
+vim.cmd.colorscheme "catppuccin-mocha"

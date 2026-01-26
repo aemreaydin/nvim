@@ -13,7 +13,7 @@ wk.add {
                 function()
                     miniBufRemove.delete()
                 end,
-                desc = "[B]uffer [D]elete",
+                desc = "Delete Buffer",
             },
         },
     },

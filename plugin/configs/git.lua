@@ -3,6 +3,6 @@ wk.add {
     {
         group = "Git",
         "<leader>g",
-        { "<leader>gg", "<cmd>LazyGit<CR>", desc = "LazyGit" },
+        { "<leader>gg", "<cmd>LazyGit<CR>", desc = "Open LazyGit" },
     },
 }

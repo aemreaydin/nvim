@@ -7,9 +7,9 @@ wk.add {
     {
         group = "Window",
         "<leader>w",
-        { "<leader>wr", "<cmd>only<CR>", desc = "[W]indow Close [R]est" },
-        { "<leader>wv", "<cmd>vsplit<CR>", desc = "[W]indow [V]ertical Split" },
-        { "<leader>wh", "<cmd>split<CR>", desc = "[W]indow [H]orizontal Split" },
+        { "<leader>wr", "<cmd>only<CR>", desc = "Close Other Windows" },
+        { "<leader>wv", "<cmd>vsplit<CR>", desc = "Vertical Split" },
+        { "<leader>wh", "<cmd>split<CR>", desc = "Horizontal Split" },
     },
 }
 wk.add {
@@ -57,13 +57,23 @@ wk.add {
     },
 }
 wk.add {
-    { "gd", "<cmd>FzfLua lsp_definitions<CR>", desc = "Goto Definition" },
-    { "gr", "<cmd>FzfLua lsp_references<CR>", desc = "References" },
-    { "gI", "<cmd>FzfLua lsp_implementations<CR>", desc = "Goto Implementation" },
-    { "gy", "<cmd>FzfLua lsp_typedefs<CR>", desc = "Goto T[y]pe Definition" },
-    { "gD", "<cmd>FzfLua lsp_declarations<CR>", desc = "Goto Declaration" },
-    { "ga", "<cmd>FzfLua lsp_code_actions<CR>", desc = "Code Action" },
-    { "<leader>cr", vim.lsp.buf.rename, desc = "Rename" },
+    { "[", group = "Previous" },
+    { "]", group = "Next" },
+}
+wk.add {
+    {
+        group = "LSP",
+        "<leader>l",
+        { "<leader>ld", "<cmd>FzfLua lsp_definitions<CR>", desc = "Go to Definition" },
+        { "<leader>lr", "<cmd>FzfLua lsp_references<CR>", desc = "Find References" },
+        { "<leader>li", "<cmd>FzfLua lsp_implementations<CR>", desc = "Go to Implementation" },
+        { "<leader>lt", "<cmd>FzfLua lsp_typedefs<CR>", desc = "Go to Type Definition" },
+        { "<leader>lD", "<cmd>FzfLua lsp_declarations<CR>", desc = "Go to Declaration" },
+        { "<leader>la", "<cmd>FzfLua lsp_code_actions<CR>", desc = "Code Action" },
+        { "<leader>ln", vim.lsp.buf.rename, desc = "Rename Symbol" },
+        { "<leader>ls", "<cmd>FzfLua lsp_document_symbols<CR>", desc = "Document Symbols" },
+        { "<leader>lh", vim.lsp.buf.hover, desc = "Hover Documentation" },
+    },
 }
 wk.add {
     {
